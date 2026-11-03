@@ -1,37 +1,71 @@
-# Project
+# Portfolio — João Antonio de Lima Gonçalves
 
-Short description of what this project does and who it is for.
+Modern, responsive and professional developer portfolio website.
 
 ## Status
 
-Describe current project status without overstating completeness.
+In development (Phase 1 / Setup complete). Core architecture and test runner configured.
 
 ## Requirements
 
-List language/runtime versions and external prerequisites.
+- **Node.js**: `^24.0.0`
+- **pnpm**: `^11.0.0`
 
 ## Setup
 
-Provide exact commands to install dependencies and configure local development.
+```bash
+pnpm install
+```
 
 ## Configuration
 
-List required environment variable names and explain how to obtain/configure them. Never commit real secrets.
+Copy `.env.example` to `.env` and fill in the required variables for local testing:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Description |
+|---|---|
+| `GMAIL_USER` | Gmail account address used for sending emails via SMTP |
+| `GMAIL_APP_PASSWORD` | App-specific password generated in Google Account security settings |
+| `CONTACT_RECIPIENT_EMAIL` | Recipient address where portfolio contact messages are delivered |
+| `PORT` | Optional server port (defaults to 4321) |
 
 ## Run
 
-Provide the command to run the application locally.
+To start the local development server:
+
+```bash
+pnpm dev
+```
 
 ## Test
 
-Provide commands for unit, integration, and other relevant tests.
+To run the test suite (Vitest):
+
+```bash
+pnpm test
+```
+
+To run TypeScript verification:
+
+```bash
+pnpm typecheck
+```
 
 ## Build
 
-Provide the production build command.
+To create the production build:
+
+```bash
+pnpm build
+```
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Architecture Decisions](docs/decisions/)
+  - [ADR-0001: Seleção de Stack Tecnológica e Arquitetura do Backend](docs/decisions/0001-stack-selection.md)
 - [Contributing](CONTRIBUTING.md)
-- [Architecture decisions](docs/decisions/)
+- [Engineering Guidelines](AGENTS.md)
