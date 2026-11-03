@@ -23,6 +23,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@astrojs/node": "^11.1.9",
     "@astrojs/react": "^7.1.2",
     "astro": "^7.4.4",
     "nodemailer": "^10.3.1",
