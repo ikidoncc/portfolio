@@ -1,45 +1,57 @@
 ---
 import BaseLayout from '@presentation/layouts/BaseLayout.astro';
+import Hero from '@presentation/components/Hero.astro';
+import About from '@presentation/components/About.astro';
+import Skills from '@presentation/components/Skills.astro';
 ---
 
 <BaseLayout>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-24">
-    <!-- Home Section Placeholder -->
-    <section id="home" class="scroll-mt-24 min-h-[50vh] flex flex-col justify-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121216] border border-[#27272A] text-xs text-[#8B5CF6] font-mono mb-4 w-fit">
-        <span class="w-2 h-2 rounded-full bg-[#8B5CF6] animate-pulse"></span>
-        Software Developer | Full Stack
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <!-- Hero Section -->
+    <Hero />
+
+    <!-- Projects Section Anchor (To be implemented in Step 6) -->
+    <section id="projects" class="scroll-mt-24 py-16 border-t border-[#27272A]">
+      <div class="space-y-2 mb-8">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8B5CF6]">
+          <span>03 // Showcase</span>
+        </div>
+        <h2 class="text-3xl font-bold tracking-tight text-[#FAFAFA]">
+          Projects
+        </h2>
+        <p class="text-sm text-[#A1A1AA] max-w-xl">
+          Selected software engineering projects across low-level programming, web development, and game development.
+        </p>
       </div>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] mb-4">
-        João Antonio de Lima Gonçalves
-      </h1>
-      <p class="text-lg text-[#A1A1AA] max-w-2xl leading-relaxed">
-        Building robust web architectures, systems software, and performant developer tooling with clean code and verifiable engineering.
-      </p>
+
+      <div class="p-8 rounded-xl bg-[#121216] border border-[#27272A] text-center text-sm text-[#A1A1AA]">
+        <p>Project catalog and detailed architecture reviews arriving in Step 6.</p>
+      </div>
     </section>
 
-    <!-- Projects Section Anchor -->
-    <section id="projects" class="scroll-mt-24 pt-12 border-t border-[#27272A]">
-      <h2 class="text-2xl font-bold tracking-tight text-[#FAFAFA] mb-2">Projects</h2>
-      <p class="text-sm text-[#A1A1AA]">Selected software development projects and experiments.</p>
-    </section>
+    <!-- About Section -->
+    <About />
 
-    <!-- About Section Anchor -->
-    <section id="about" class="scroll-mt-24 pt-12 border-t border-[#27272A]">
-      <h2 class="text-2xl font-bold tracking-tight text-[#FAFAFA] mb-2">About Me</h2>
-      <p class="text-sm text-[#A1A1AA]">Background, philosophy, and education.</p>
-    </section>
+    <!-- Skills Section -->
+    <Skills />
 
-    <!-- Skills Section Anchor -->
-    <section id="skills" class="scroll-mt-24 pt-12 border-t border-[#27272A]">
-      <h2 class="text-2xl font-bold tracking-tight text-[#FAFAFA] mb-2">Technologies & Skills</h2>
-      <p class="text-sm text-[#A1A1AA]">Languages, frameworks, systems, and tools.</p>
-    </section>
+    <!-- Contact Section Anchor (To be implemented in Step 7) -->
+    <section id="contact" class="scroll-mt-24 py-16 border-t border-[#27272A]">
+      <div class="space-y-2 mb-8">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8B5CF6]">
+          <span>04 // Communication</span>
+        </div>
+        <h2 class="text-3xl font-bold tracking-tight text-[#FAFAFA]">
+          Contact
+        </h2>
+        <p class="text-sm text-[#A1A1AA] max-w-xl">
+          Have an inquiry, project, or opportunity? Send a message directly to my Gmail inbox.
+        </p>
+      </div>
 
-    <!-- Contact Section Anchor -->
-    <section id="contact" class="scroll-mt-24 pt-12 border-t border-[#27272A]">
-      <h2 class="text-2xl font-bold tracking-tight text-[#FAFAFA] mb-2">Contact</h2>
-      <p class="text-sm text-[#A1A1AA]">Get in touch directly through the form or social channels.</p>
+      <div class="p-8 rounded-xl bg-[#121216] border border-[#27272A] text-center text-sm text-[#A1A1AA]">
+        <p>Interactive contact form island connecting to the API arriving in Step 7.</p>
+      </div>
     </section>
   </div>
 </BaseLayout>

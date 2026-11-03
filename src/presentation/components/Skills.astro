@@ -1,0 +1,46 @@
+---
+import { profileData } from '@infrastructure/data/profile.data';
+---
+
+<section id="skills" class="scroll-mt-24 py-16 border-t border-[#27272A]">
+  <div class="space-y-12">
+    <!-- Header -->
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8B5CF6]">
+        <span>02 // Competencies</span>
+      </div>
+      <h2 class="text-3xl font-bold tracking-tight text-[#FAFAFA]">
+        Technologies & Skills
+      </h2>
+      <p class="text-sm text-[#A1A1AA] max-w-xl">
+        Technologies, runtimes, and engineering tools actively used in development. No arbitrary percentages.
+      </p>
+    </div>
+
+    <!-- Categories Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {profileData.skillsCategories.map((category) => (
+        <div class="p-6 rounded-xl bg-[#121216] border border-[#27272A] hover:border-[#8B5CF6]/40 transition-colors group">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#27272A]">
+            <h3 class="text-base font-semibold text-[#FAFAFA] flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#8B5CF6]"></span>
+              {category.title}
+            </h3>
+            <span class="text-xs font-mono text-[#71717A]">
+              {category.skills.length} verified
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            {category.skills.map((skill) => (
+              <span class="px-3 py-1.5 rounded-lg bg-[#09090B] border border-[#27272A] text-xs font-mono text-[#FAFAFA] group-hover:border-[#3F3F46] transition-colors flex items-center gap-1.5">
+                <span class="text-[#8B5CF6] text-[10px]">#</span>
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
