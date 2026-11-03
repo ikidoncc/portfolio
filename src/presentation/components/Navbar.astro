@@ -1,0 +1,164 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const navItems = [
+  { label: 'Home', href: '/#home' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'About', href: '/#about' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#09090B]/80 backdrop-blur-md border-b border-[#27272A] transition-all">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Brand / Logo -->
+    <a href="/#home" class="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded-md px-1 py-0.5">
+      <div class="w-8 h-8 rounded-lg bg-[#121216] border border-[#27272A] flex items-center justify-center text-[#8B5CF6] group-hover:border-[#8B5CF6] transition-colors">
+        <span class="font-mono font-bold text-sm">&gt;_</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-semibold text-sm tracking-tight text-[#FAFAFA] group-hover:text-[#8B5CF6] transition-colors">
+          João Antonio
+        </span>
+        <span class="text-[11px] text-[#A1A1AA] font-mono leading-none">
+          ikidon
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="px-3 py-1.5 rounded-md text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#121216] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Header Actions (GitHub + CTA) -->
+    <div class="hidden md:flex items-center gap-3">
+      <a
+        href="https://github.com/ikidoncc"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub Profile"
+        class="p-2 rounded-md text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#121216] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+        </svg>
+      </a>
+
+      <a
+        href="/#contact"
+        class="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] focus-visible:ring-[#8B5CF6]"
+      >
+        Contact Me
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-button"
+      type="button"
+      class="md:hidden p-2 rounded-md text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#121216] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="menu-icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-b border-[#27272A] bg-[#09090B] px-4 pt-2 pb-4 space-y-1 transition-all"
+  >
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#121216]"
+      >
+        {item.label}
+      </a>
+    ))}
+
+    <div class="pt-3 border-t border-[#27272A] flex items-center justify-between">
+      <a
+        href="https://github.com/ikidoncc"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] flex items-center gap-2"
+      >
+        <span>GitHub @ikidoncc</span>
+      </a>
+      <a
+        href="/#contact"
+        class="mobile-nav-link px-3 py-1.5 rounded-md text-xs font-semibold bg-[#8B5CF6] text-white"
+      >
+        Contact Me
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupMobileMenu() {
+    const button = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (!button || !menu || !iconOpen || !iconClose) return;
+
+    function toggleMenu(show?: boolean) {
+      const isExpanded = show !== undefined ? show : button?.getAttribute('aria-expanded') !== 'true';
+      button?.setAttribute('aria-expanded', String(isExpanded));
+
+      if (isExpanded) {
+        menu?.classList.remove('hidden');
+        iconOpen?.classList.add('hidden');
+        iconOpen?.classList.remove('block');
+        iconClose?.classList.remove('hidden');
+        iconClose?.classList.add('block');
+      } else {
+        menu?.classList.add('hidden');
+        iconOpen?.classList.remove('hidden');
+        iconOpen?.classList.add('block');
+        iconClose?.classList.add('hidden');
+        iconClose?.classList.remove('block');
+      }
+    }
+
+    button.addEventListener('click', () => toggleMenu());
+
+    // Close on link click
+    const links = menu.querySelectorAll('.mobile-nav-link');
+    links.forEach((link) => {
+      link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        toggleMenu(false);
+        button.focus();
+      }
+    });
+  }
+
+  // Support Astro page transitions or direct execution
+  document.addEventListener('DOMContentLoaded', setupMobileMenu);
+</script>

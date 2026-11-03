@@ -1,0 +1,63 @@
+---
+import Navbar from '@presentation/components/Navbar.astro';
+import Footer from '@presentation/components/Footer.astro';
+import '@presentation/styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  image?: string;
+}
+
+const {
+  title = 'João Antonio — Software Developer | Full Stack',
+  description = 'Personal portfolio of João Antonio de Lima Gonçalves. Full Stack Developer, Systems Programming, Linux, and performance-oriented engineering.',
+  canonicalUrl = Astro.url.href,
+  image = '/assets/og-image.png',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#09090B" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <title>{title}</title>
+  </head>
+  <body class="bg-[#09090B] text-[#FAFAFA] min-h-screen flex flex-col antialiased selection:bg-[#8B5CF6]/30 selection:text-[#FAFAFA]">
+    <!-- Accessibility: Skip to Content -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[100] px-4 py-2 bg-[#8B5CF6] text-white rounded-md font-semibold text-sm shadow-lg outline-none ring-2 ring-white"
+    >
+      Skip to main content
+    </a>
+
+    <Navbar />
+
+    <main id="main-content" class="flex-grow pt-16">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
