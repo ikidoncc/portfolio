@@ -1,0 +1,110 @@
+---
+import { projectsData } from '@infrastructure/data/projects.data';
+import ProjectCard from './ProjectCard.astro';
+
+const categories = [
+  'All',
+  'Systems Programming',
+  'Game Development',
+  'Web Development',
+  'Backend Development',
+  'Automation',
+  'Open Source',
+];
+---
+
+<section id="projects" class="scroll-mt-24 py-16 border-t border-[#27272A]">
+  <div class="space-y-8">
+    <!-- Header -->
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8B5CF6]">
+        <span>03 // Showcase</span>
+      </div>
+      <h2 class="text-3xl font-bold tracking-tight text-[#FAFAFA]">
+        Projects
+      </h2>
+      <p class="text-sm text-[#A1A1AA] max-w-xl">
+        Selected software engineering projects across systems programming, web applications, and backend services.
+      </p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="flex flex-wrap gap-2 pt-2" id="project-filters" role="tablist" aria-label="Project categories">
+      {categories.map((category, index) => (
+        <button
+          type="button"
+          role="tab"
+          data-category={category}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          class={`filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
+            index === 0
+              ? 'bg-[#8B5CF6] text-white font-semibold'
+              : 'bg-[#121216] border border-[#27272A] text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#18181B]'
+          }`}
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+      {projectsData.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+
+    <div id="no-projects-msg" class="hidden p-8 rounded-xl bg-[#121216] border border-[#27272A] text-center text-sm text-[#A1A1AA]">
+      No projects found under this category filter.
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupProjectFilters() {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.project-card');
+    const noProjectsMsg = document.getElementById('no-projects-msg');
+
+    if (!filterButtons.length || !cards.length) return;
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedCategory = button.getAttribute('data-category') || 'All';
+
+        // Update active button state
+        filterButtons.forEach((btn) => {
+          btn.setAttribute('aria-selected', 'false');
+          btn.classList.remove('bg-[#8B5CF6]', 'text-white', 'font-semibold');
+          btn.classList.add('bg-[#121216]', 'border', 'border-[#27272A]', 'text-[#A1A1AA]');
+        });
+
+        button.setAttribute('aria-selected', 'true');
+        button.classList.add('bg-[#8B5CF6]', 'text-white', 'font-semibold');
+        button.classList.remove('bg-[#121216]', 'border', 'border-[#27272A]', 'text-[#A1A1AA]');
+
+        // Filter cards
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cardCategories = card.getAttribute('data-categories')?.split(',') || [];
+          if (selectedCategory === 'All' || cardCategories.includes(selectedCategory)) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (noProjectsMsg) {
+          if (visibleCount === 0) {
+            noProjectsMsg.classList.remove('hidden');
+          } else {
+            noProjectsMsg.classList.add('hidden');
+          }
+        }
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', setupProjectFilters);
+</script>

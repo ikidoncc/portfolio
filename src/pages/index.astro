@@ -3,6 +3,7 @@ import BaseLayout from '@presentation/layouts/BaseLayout.astro';
 import Hero from '@presentation/components/Hero.astro';
 import About from '@presentation/components/About.astro';
 import Skills from '@presentation/components/Skills.astro';
+import Projects from '@presentation/components/Projects.astro';
 ---
 
 <BaseLayout>
@@ -10,24 +11,8 @@ import Skills from '@presentation/components/Skills.astro';
     <!-- Hero Section -->
     <Hero />
 
-    <!-- Projects Section Anchor (To be implemented in Step 6) -->
-    <section id="projects" class="scroll-mt-24 py-16 border-t border-[#27272A]">
-      <div class="space-y-2 mb-8">
-        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8B5CF6]">
-          <span>03 // Showcase</span>
-        </div>
-        <h2 class="text-3xl font-bold tracking-tight text-[#FAFAFA]">
-          Projects
-        </h2>
-        <p class="text-sm text-[#A1A1AA] max-w-xl">
-          Selected software engineering projects across low-level programming, web development, and game development.
-        </p>
-      </div>
-
-      <div class="p-8 rounded-xl bg-[#121216] border border-[#27272A] text-center text-sm text-[#A1A1AA]">
-        <p>Project catalog and detailed architecture reviews arriving in Step 6.</p>
-      </div>
-    </section>
+    <!-- Projects Section -->
+    <Projects />
 
     <!-- About Section -->
     <About />
