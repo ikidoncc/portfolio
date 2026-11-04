@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <rect width="1200" height="630" fill="#09090B"/>
+  <rect x="60" y="60" width="1080" height="510" rx="24" fill="#121216" stroke="#27272A" stroke-width="2"/>
+  
+  <!-- Terminal Prompt Header -->
+  <circle cx="110" cy="115" r="8" fill="#EF4444"/>
+  <circle cx="136" cy="115" r="8" fill="#F59E0B"/>
+  <circle cx="162" cy="115" r="8" fill="#10B981"/>
+  <line x1="60" y1="150" x2="1140" y2="150" stroke="#27272A" stroke-width="2"/>
+  
+  <!-- Content -->
+  <text x="110" y="230" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#8B5CF6" letter-spacing="2">
+    SOFTWARE DEVELOPER | FULL STACK
+  </text>
+  <text x="110" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#FAFAFA">
+    João Antonio
+  </text>
+  <text x="110" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400" fill="#A1A1AA">
+    Systems Programming · Full Stack · Linux &amp; Open Source
+  </text>
+  
+  <!-- Tech badges -->
+  <rect x="110" y="450" width="140" height="42" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="180" y="477" font-family="monospace" font-size="16" fill="#FAFAFA" text-anchor="middle">TypeScript</text>
+  
+  <rect x="265" y="450" width="80" height="42" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="305" y="477" font-family="monospace" font-size="16" fill="#FAFAFA" text-anchor="middle">C</text>
+  
+  <rect x="360" y="450" width="100" height="42" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="410" y="477" font-family="monospace" font-size="16" fill="#FAFAFA" text-anchor="middle">Rust</text>
+  
+  <rect x="475" y="450" width="130" height="42" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="540" y="477" font-family="monospace" font-size="16" fill="#FAFAFA" text-anchor="middle">C# / .NET</text>
+  
+  <rect x="620" y="450" width="100" height="42" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="670" y="477" font-family="monospace" font-size="16" fill="#FAFAFA" text-anchor="middle">Linux</text>
+</svg>

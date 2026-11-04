@@ -1,10 +1,24 @@
 # Portfolio — João Antonio de Lima Gonçalves
 
-Modern, responsive and professional developer portfolio website.
+Modern, responsive, and performance-oriented personal developer portfolio website. Built following Clean Architecture pragmatism, deterministic Test-Driven Development (TDD), and strict Conventional Commits.
 
 ## Status
 
-In development (Phase 1 / Setup complete). Core architecture and test runner configured.
+**Complete & Production-Ready**. All core functional requirements, static page generation, verified project showcases, and a secure contact endpoint with Gmail integration are implemented and tested.
+
+## Features
+
+- **High-Performance Architecture**: Static site generation (SSG) with Astro (Zero-JS by default) and selective interactive React islands.
+- **Verified Engineering Projects**: Showcase of authentic projects across Systems Programming, Game Development, Full Stack, and Automation:
+  - **SpawnOfWraeclast**: Idle RPG in C#/.NET with complex loot and progression systems.
+  - **Titan**: Low-level game engine and hardware rendering experiments in C with SDL3.
+  - **Cerium**: Desktop application built with Tauri, Rust, and TypeScript.
+  - **Discord Party Manager**: Automation bot with slash commands in TypeScript and Discord.js.
+  - **QuizGen**: Interactive web application built with React, TypeScript, and Tailwind CSS.
+- **Dedicated Project Case Studies**: Individual static pages (`/projects/[slug]`) detailing problem statements, architectures, and technical challenges.
+- **Secure Contact Form**: Dedicated server endpoint (`POST /api/contact`) sending real emails via Gmail SMTP/TLS with in-memory rate limiting and invisible honeypot anti-spam defense.
+- **Developer-Oriented Aesthetics**: Dark theme by default, clean typography, responsive layout, accessible navigation, and reduced-motion support.
+- **SEO & Discoverability**: Semantic HTML5, Open Graph tags, Twitter Cards, `robots.txt`, and automated `sitemap.xml`.
 
 ## Requirements
 
@@ -19,7 +33,7 @@ pnpm install
 
 ## Configuration
 
-Copy `.env.example` to `.env` and fill in the required variables for local testing:
+Copy `.env.example` to `.env` to configure email dispatching credentials:
 
 ```bash
 cp .env.example .env
@@ -32,7 +46,7 @@ cp .env.example .env
 | `CONTACT_RECIPIENT_EMAIL` | Recipient address where portfolio contact messages are delivered |
 | `PORT` | Optional server port (defaults to 4321) |
 
-## Run
+## Development Server
 
 To start the local development server:
 
@@ -40,32 +54,42 @@ To start the local development server:
 pnpm dev
 ```
 
-## Test
+The application will be available at `http://localhost:4321`.
 
-To run the test suite (Vitest):
+## Automated Testing & Quality Checks
+
+Run the deterministic Vitest test suite:
 
 ```bash
 pnpm test
 ```
 
-To run TypeScript verification:
+Run TypeScript strict type checking:
 
 ```bash
 pnpm typecheck
 ```
 
-## Build
+## Production Build
 
-To create the production build:
+To build the application for production:
 
 ```bash
 pnpm build
 ```
 
-## Documentation
+The output will be generated in `dist/` with statically pre-rendered HTML pages and the server adapter entrypoint for the contact API.
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Architecture Decisions](docs/decisions/)
-  - [ADR-0001: Seleção de Stack Tecnológica e Arquitetura do Backend](docs/decisions/0001-stack-selection.md)
-- [Contributing](CONTRIBUTING.md)
-- [Engineering Guidelines](AGENTS.md)
+To preview the production build locally:
+
+```bash
+pnpm preview
+```
+
+## Architecture & Engineering Documents
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Comprehensive architectural design, dependency rules, and component responsibilities.
+- [docs/decisions/0001-stack-selection.md](docs/decisions/0001-stack-selection.md) — Architecture Decision Record (ADR) on technology selection and secure email backend.
+- [PROJECT_SPEC.md](PROJECT_SPEC.md) — Original project specification and requirements.
+- [AGENTS.md](AGENTS.md) — Engineering guidelines, TDD workflow, and code quality standards.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution process and Conventional Commits format.
