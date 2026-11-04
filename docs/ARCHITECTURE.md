@@ -48,16 +48,21 @@ flowchart TD
 | **Domain** | `src/core/domain/entities/contact.ts` | Validation schema (Zod) and honeypot detection | None |
 | **Domain** | `src/core/domain/entities/project.ts` | Types for projects, categories, and case study details | None |
 | **Domain** | `src/core/domain/entities/profile.ts` | Types for personal bio, education, and skills | None |
+| **Domain** | `src/core/domain/entities/study-article.ts` | Entity types for markdown study articles and taxonomy | None |
 | **Ports** | `src/core/ports/email-sender.port.ts` | Inversion of control contract for email delivery | `ContactMessage` |
 | **Ports** | `src/core/ports/rate-limiter.port.ts` | Inversion of control contract for rate limiting | None |
 | **Application** | `src/core/use-cases/send-contact-message.use-case.ts` | Orquestration of message validation, anti-spam, and dispatching | Ports, Domain |
 | **Application** | `src/core/use-cases/get-projects.use-case.ts` | Query operations for project listing, filtering, and slug resolution | `Project` |
+| **Application** | `src/core/use-cases/get-study-articles.use-case.ts` | Query operations for studies listing, date ordering, and slug lookup | `StudyArticle` |
 | **Infrastructure** | `src/infrastructure/email/gmail-smtp-sender.ts` | Nodemailer SMTP/TLS adapter with HTML sanitization | `EmailSenderPort` |
 | **Infrastructure** | `src/infrastructure/security/in-memory-rate-limiter.ts` | Sliding window rate limiting implementation | `RateLimiterPort` |
 | **Infrastructure** | `src/infrastructure/data/` | Structured, verified data for projects and profile | Domain entities |
+| **Infrastructure** | `src/infrastructure/data/studies.loader.ts` | Markdown loader & YAML frontmatter parser | `StudyArticle` |
 | **Presentation** | `src/presentation/components/ContactForm.tsx` | Interactive React island for form state and feedback | API Route |
 | **Presentation** | `src/presentation/pages/api/contact.ts` | Astro API Route handler for `POST /api/contact` | `SendContactMessageUseCase` |
 | **Presentation** | `src/pages/projects/[slug].astro` | Static pre-rendered case study pages (`getStaticPaths`) | Layout, Projects data |
+| **Presentation** | `src/pages/studies/index.astro` | Studies index listing page with category badges | Layout, GetStudyArticlesUseCase |
+| **Presentation** | `src/pages/studies/[slug].astro` | Dynamic markdown study pages with portfolio theme | Layout, Markdown Content |
 
 ## Dependency Rules
 

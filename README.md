@@ -16,6 +16,7 @@ Modern, responsive, and performance-oriented personal developer portfolio websit
   - **Discord Party Manager**: Automation bot with slash commands in TypeScript and Discord.js.
   - **QuizGen**: Interactive web application built with React, TypeScript, and Tailwind CSS.
 - **Dedicated Project Case Studies**: Individual static pages (`/projects/[slug]`) detailing problem statements, architectures, and technical challenges.
+- **Studies & Knowledge Base**: Dedicated studies tab (`/studies`) and dynamic static pages (`/studies/[slug]`) rendering Markdown articles with custom typography, tables, and dark theme styling matching the site.
 - **Secure Contact Form**: Dedicated server endpoint (`POST /api/contact`) sending real emails via Gmail SMTP/TLS with in-memory rate limiting and invisible honeypot anti-spam defense.
 - **Developer-Oriented Aesthetics**: Dark theme by default, clean typography, responsive layout, accessible navigation, and reduced-motion support.
 - **SEO & Discoverability**: Semantic HTML5, Open Graph tags, Twitter Cards, `robots.txt`, and automated `sitemap.xml`.

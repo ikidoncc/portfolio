@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@presentation/layouts/BaseLayout.astro';
+import { getAllStudyArticles } from '@infrastructure/data/studies.loader';
+import { GetStudyArticlesUseCase } from '@core/use-cases/get-study-articles.use-case';
+
+const allArticles = getAllStudyArticles();
+const studyUseCase = new GetStudyArticlesUseCase(allArticles);
+const articles = studyUseCase.getAll();
+---
+
+<BaseLayout
+  title="Estudos & Anotações Técnicas — João Antonio | Software Developer"
+  description="Coleção de artigos de estudo, guias práticos de vocabulário, arquitetura de software e anotações técnicas em Markdown."
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <!-- Breadcrumb & Header -->
+    <div class="space-y-4">
+      <div class="flex items-center gap-2">
+        <a
+          href="/#home"
+          class="inline-flex items-center gap-1.5 text-xs font-mono text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors focus:outline-none focus-visible:underline"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="text-xs text-[#3F3F46] font-mono">/</span>
+        <span class="text-xs font-mono text-[#8B5CF6]">Studies</span>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#27272A] pb-8">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#121216] border border-[#27272A] text-xs font-mono text-[#8B5CF6]">
+            <span>&gt;_</span>
+            <span>KNOWLEDGE BASE & STUDY NOTES</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#FAFAFA]">
+            Aba de Estudos
+          </h1>
+          <p class="text-base text-[#A1A1AA] leading-relaxed">
+            Caderno de anotações técnicas, guias de comunicação prática e aprofundamentos conceituais. Escrito em Markdown e compilado de forma estática com alta legibilidade.
+          </p>
+        </div>
+
+        <div class="text-xs font-mono text-[#71717A]">
+          Total: <span class="text-[#FAFAFA] font-bold">{articles.length}</span> {articles.length === 1 ? 'artigo' : 'artigos'}
+        </div>
+      </div>
+    </div>
+
+    <!-- Articles Grid -->
+    {articles.length === 0 ? (
+      <div class="text-center py-16 border border-dashed border-[#27272A] rounded-xl bg-[#121216]/50 space-y-3">
+        <p class="text-[#A1A1AA] text-sm font-mono">Nenhum artigo encontrado no momento.</p>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {articles.map((article) => (
+          <article class="group relative flex flex-col justify-between p-6 sm:p-7 rounded-xl bg-[#121216] border border-[#27272A] hover:border-[#8B5CF6]/50 transition-all duration-200 hover:shadow-lg hover:shadow-[#8B5CF6]/5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded bg-[#18181B] border border-[#27272A] text-xs font-mono text-[#8B5CF6]">
+                  {article.category}
+                </span>
+                <time class="text-xs font-mono text-[#71717A]" datetime={article.publishDate}>
+                  {article.publishDate}
+                </time>
+              </div>
+
+              <div>
+                <h2 class="text-xl font-bold text-[#FAFAFA] group-hover:text-[#8B5CF6] transition-colors leading-snug">
+                  <a href={`/studies/${article.slug}`} class="focus:outline-none focus-visible:underline">
+                    <span class="absolute inset-0" aria-hidden="true" />
+                    {article.title}
+                  </a>
+                </h2>
+                <p class="mt-2.5 text-sm text-[#A1A1AA] leading-relaxed line-clamp-3 font-sans">
+                  {article.description}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-[#27272A]/70 flex items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-1.5 z-10">
+                {article.tags.map((tag) => (
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#18181B] border border-[#27272A] text-[#A1A1AA]">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+
+              <div class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#8B5CF6] group-hover:translate-x-1 transition-transform whitespace-nowrap">
+                <span>Acessar</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@presentation/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = import.meta.glob('../../content/studies/*.md', { eager: true });
+
+  return Object.entries(posts).map(([filePath, post]: [string, any]) => {
+    const filename = filePath.split(/[/\\]/).pop() || '';
+    const slug = filename.replace(/\.md$/, '');
+    return {
+      params: { slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { Content, frontmatter } = post;
+const title = frontmatter.title || 'Estudo';
+const description = frontmatter.description || '';
+const publishDate = frontmatter.publishDate;
+const category = frontmatter.category || 'Geral';
+const tags: string[] = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+---
+
+<BaseLayout
+  title={`${title} — Estudos | João Antonio`}
+  description={description}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Breadcrumb & Back button -->
+    <div class="flex items-center gap-2">
+      <a
+        href="/studies"
+        class="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors focus:outline-none focus-visible:underline"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Voltar para Estudos</span>
+      </a>
+      <span class="text-xs text-[#3F3F46] font-mono">/</span>
+      <span class="text-xs font-mono text-[#8B5CF6] truncate max-w-[200px] sm:max-w-xs">{category}</span>
+    </div>
+
+    <!-- Article Header -->
+    <header class="space-y-4 pb-8 border-b border-[#27272A]">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-[#121216] border border-[#27272A] text-xs font-mono text-[#8B5CF6]">
+          {category}
+        </span>
+        {publishDate && (
+          <time class="px-2.5 py-1 rounded bg-[#18181B] text-xs font-mono text-[#A1A1AA]">
+            Publicado em: {publishDate}
+          </time>
+        )}
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#FAFAFA] leading-tight">
+        {title}
+      </h1>
+
+      {description && (
+        <p class="text-base sm:text-lg text-[#A1A1AA] leading-relaxed font-sans">
+          {description}
+        </p>
+      )}
+
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 pt-2">
+          {tags.map((tag: string) => (
+            <span class="px-2.5 py-1 rounded text-xs font-mono bg-[#18181B] border border-[#27272A] text-[#A1A1AA]">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <!-- Markdown Content Container -->
+    <article class="markdown-content">
+      <Content />
+    </article>
+
+    <!-- Footer of article -->
+    <div class="pt-8 border-t border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a
+        href="/studies"
+        class="inline-flex items-center gap-2 text-xs font-mono text-[#8B5CF6] hover:underline"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Ver todos os estudos e artigos</span>
+      </a>
+
+      <a
+        href="#main-content"
+        class="text-xs font-mono text-[#71717A] hover:text-[#FAFAFA] transition-colors"
+      >
+        ↑ Voltar ao topo
+      </a>
+    </div>
+  </div>
+</BaseLayout>

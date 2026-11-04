@@ -27,6 +27,7 @@ pnpm-debug.log*
 # OS and Editor files
 .DS_Store
 Thumbs.db
+*:Zone.Identifier
 .idea/
 .vscode/
 *.swp
