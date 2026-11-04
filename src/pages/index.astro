@@ -4,6 +4,7 @@ import Hero from '@presentation/components/Hero.astro';
 import About from '@presentation/components/About.astro';
 import Skills from '@presentation/components/Skills.astro';
 import Projects from '@presentation/components/Projects.astro';
+import Contact from '@presentation/components/Contact.astro';
 ---
 
 <BaseLayout>
@@ -20,23 +21,7 @@ import Projects from '@presentation/components/Projects.astro';
     <!-- Skills Section -->
     <Skills />
 
-    <!-- Contact Section Anchor (To be implemented in Step 7) -->
-    <section id="contact" class="scroll-mt-24 py-16 border-t border-[#27272A]">
-      <div class="space-y-2 mb-8">
-        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8B5CF6]">
-          <span>04 // Communication</span>
-        </div>
-        <h2 class="text-3xl font-bold tracking-tight text-[#FAFAFA]">
-          Contact
-        </h2>
-        <p class="text-sm text-[#A1A1AA] max-w-xl">
-          Have an inquiry, project, or opportunity? Send a message directly to my Gmail inbox.
-        </p>
-      </div>
-
-      <div class="p-8 rounded-xl bg-[#121216] border border-[#27272A] text-center text-sm text-[#A1A1AA]">
-        <p>Interactive contact form island connecting to the API arriving in Step 7.</p>
-      </div>
-    </section>
+    <!-- Contact Section -->
+    <Contact />
   </div>
 </BaseLayout>
