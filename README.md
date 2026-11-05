@@ -87,6 +87,15 @@ To preview the production build locally:
 pnpm preview
 ```
 
+## Deployment to GitHub Pages
+
+The project includes an automated GitHub Actions workflow (`.github/workflows/deploy.yml`) that runs typecheck, unit/integration tests, and deploys the static build directly to GitHub Pages on every push to `main`.
+
+To enable deployment on GitHub:
+1. Navigate to your repository on GitHub: **Settings** > **Pages**.
+2. Under **Build and deployment** > **Source**, select **GitHub Actions**.
+3. Push to `main` (or run manually via **Actions** > **Deploy to GitHub Pages** > **Run workflow**).
+
 ## Architecture & Engineering Documents
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Comprehensive architectural design, dependency rules, and component responsibilities.
