@@ -21,6 +21,8 @@ const description = frontmatter.description || '';
 const publishDate = frontmatter.publishDate;
 const category = frontmatter.category || 'Geral';
 const tags: string[] = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <BaseLayout
@@ -31,7 +33,7 @@ const tags: string[] = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
     <!-- Breadcrumb & Back button -->
     <div class="flex items-center gap-2">
       <a
-        href="/studies"
+        href={`${base}/studies`}
         class="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors focus:outline-none focus-visible:underline"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -85,7 +87,7 @@ const tags: string[] = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
     <!-- Footer of article -->
     <div class="pt-8 border-t border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-4">
       <a
-        href="/studies"
+        href={`${base}/studies`}
         class="inline-flex items-center gap-2 text-xs font-mono text-[#8B5CF6] hover:underline"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

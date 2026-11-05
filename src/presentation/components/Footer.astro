@@ -1,5 +1,6 @@
 ---
 const currentYear = new Date().getFullYear();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <footer class="border-t border-[#27272A] bg-[#09090B] py-12 transition-colors">
@@ -28,22 +29,22 @@ const currentYear = new Date().getFullYear();
         </h4>
         <ul class="space-y-2 text-xs">
           <li>
-            <a href="/#home" class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Home</a>
+            <a href={`${base}/#home`} class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Home</a>
           </li>
           <li>
-            <a href="/#projects" class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Projects</a>
+            <a href={`${base}/#projects`} class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Projects</a>
           </li>
           <li>
-            <a href="/studies" class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Studies & Notes</a>
+            <a href={`${base}/studies`} class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Studies & Notes</a>
           </li>
           <li>
-            <a href="/#about" class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">About Me</a>
+            <a href={`${base}/#about`} class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">About Me</a>
           </li>
           <li>
-            <a href="/#skills" class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Technologies & Skills</a>
+            <a href={`${base}/#skills`} class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Technologies & Skills</a>
           </li>
           <li>
-            <a href="/#contact" class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Contact</a>
+            <a href={`${base}/#contact`} class="text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors">Contact</a>
           </li>
         </ul>
       </div>

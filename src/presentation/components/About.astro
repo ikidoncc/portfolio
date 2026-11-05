@@ -1,5 +1,7 @@
 ---
 import { profileData } from '@infrastructure/data/profile.data';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section id="about" class="scroll-mt-24 py-16 border-t border-[#27272A]">
@@ -28,7 +30,7 @@ import { profileData } from '@infrastructure/data/profile.data';
         <!-- Download CV Button -->
         <div class="pt-4">
           <a
-            href="/assets/cv-joao-goncalves.pdf"
+            href={`${base}/assets/cv-joao-goncalves.pdf`}
             download="CV-Joao-Antonio-Goncalves.pdf"
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#121216] border border-[#27272A] text-[#FAFAFA] hover:bg-[#18181B] hover:border-[#8B5CF6] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
           >

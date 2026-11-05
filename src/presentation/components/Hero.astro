@@ -1,6 +1,7 @@
 ---
 import { profileData } from '@infrastructure/data/profile.data';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const techHighlights = ['TypeScript', 'React', 'C# / .NET', 'Rust', 'C / SDL3', 'Linux'];
 ---
 
@@ -29,14 +30,14 @@ const techHighlights = ['TypeScript', 'React', 'C# / .NET', 'Rust', 'C / SDL3', 
       <!-- CTAs -->
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <a
-          href="/#projects"
+          href={`${base}/#projects`}
           class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] focus-visible:ring-[#8B5CF6]"
         >
           View Projects
         </a>
 
         <a
-          href="/#contact"
+          href={`${base}/#contact`}
           class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#121216] text-[#FAFAFA] border border-[#27272A] hover:bg-[#18181B] hover:border-[#3F3F46] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
         >
           Contact Me

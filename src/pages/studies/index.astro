@@ -6,6 +6,8 @@ import { GetStudyArticlesUseCase } from '@core/use-cases/get-study-articles.use-
 const allArticles = getAllStudyArticles();
 const studyUseCase = new GetStudyArticlesUseCase(allArticles);
 const articles = studyUseCase.getAll();
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <BaseLayout
@@ -17,7 +19,7 @@ const articles = studyUseCase.getAll();
     <div class="space-y-4">
       <div class="flex items-center gap-2">
         <a
-          href="/#home"
+          href={`${base}/#home`}
           class="inline-flex items-center gap-1.5 text-xs font-mono text-[#A1A1AA] hover:text-[#8B5CF6] transition-colors focus:outline-none focus-visible:underline"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,7 +72,7 @@ const articles = studyUseCase.getAll();
 
               <div>
                 <h2 class="text-xl font-bold text-[#FAFAFA] group-hover:text-[#8B5CF6] transition-colors leading-snug">
-                  <a href={`/studies/${article.slug}`} class="focus:outline-none focus-visible:underline">
+                  <a href={`${base}/studies/${article.slug}`} class="focus:outline-none focus-visible:underline">
                     <span class="absolute inset-0" aria-hidden="true" />
                     {article.title}
                   </a>

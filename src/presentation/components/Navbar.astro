@@ -3,20 +3,22 @@ interface Props {
   currentPath?: string;
 }
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const navItems = [
-  { label: 'Home', href: '/#home' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Studies', href: '/studies' },
-  { label: 'About', href: '/#about' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Home', href: `${base}/#home` },
+  { label: 'Projects', href: `${base}/#projects` },
+  { label: 'Studies', href: `${base}/studies` },
+  { label: 'About', href: `${base}/#about` },
+  { label: 'Skills', href: `${base}/#skills` },
+  { label: 'Contact', href: `${base}/#contact` },
 ];
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-[#09090B]/80 backdrop-blur-md border-b border-[#27272A] transition-all">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
     <!-- Brand / Logo -->
-    <a href="/#home" class="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded-md px-1 py-0.5">
+    <a href={`${base}/#home`} class="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded-md px-1 py-0.5">
       <div class="w-8 h-8 rounded-lg bg-[#121216] border border-[#27272A] flex items-center justify-center text-[#8B5CF6] group-hover:border-[#8B5CF6] transition-colors">
         <span class="font-mono font-bold text-sm">&gt;_</span>
       </div>
@@ -57,7 +59,7 @@ const navItems = [
       </a>
 
       <a
-        href="/#contact"
+        href={`${base}/#contact`}
         class="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] focus-visible:ring-[#8B5CF6]"
       >
         Contact Me
@@ -106,7 +108,7 @@ const navItems = [
         <span>GitHub @ikidoncc</span>
       </a>
       <a
-        href="/#contact"
+        href={`${base}/#contact`}
         class="mobile-nav-link px-3 py-1.5 rounded-md text-xs font-semibold bg-[#8B5CF6] text-white"
       >
         Contact Me
